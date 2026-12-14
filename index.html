@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BoneCare Clinic</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <span class="logo-icon">✚</span>
+    <div><h2>BoneCare</h2><small>Orthopedic Clinic</small></div>
+  </div>
+  <div class="header-right">
+    <div class="switcher" role="group" aria-label="Choose design">
+      <button type="button" data-theme-btn="1">Light mode</button>
+      <button type="button" data-theme-btn="2">Dark mode</button>
+    </div>
+    <span class="status">● Offline System</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <section class="welcome">
+    <div>
+      <p class="subtitle">ORTHOPEDIC MANAGEMENT SYSTEM</p>
+      <h1>Welcome to BoneCare Clinic</h1>
+      <p>Manage patient appointments easily and efficiently.</p>
+    </div>
+    <div class="welcome-icon">🦴</div>
+  </section>
+
+  <section class="stats">
+    <div class="stat-card"><span>Total Appointments</span><h2 id="totalCount">0</h2></div>
+    <div class="stat-card"><span>Today's Appointments</span><h2 id="todayCount">0</h2></div>
+    <div class="stat-card"><span>Available Doctors</span><h2>3</h2></div>
+  </section>
+
+  <div class="main-grid">
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div><h2>Book Appointment</h2><p>Enter patient information below.</p></div>
+        <span class="heading-icon">＋</span>
+      </div>
+
+      <form id="appointmentForm">
+        <label>Patient Full Name</label>
+        <input type="text" id="patientName" placeholder="Enter patient name" required>
+
+        <div class="form-row">
+          <div>
+            <label>Age</label>
+            <input type="number" id="age" placeholder="Age" min="1" max="120" required>
+          </div>
+          <div>
+            <label>Gender</label>
+            <select id="gender" required>
+              <option value="">Select Gender</option>
+              <option>Male</option>
+              <option>Female</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="Enter phone number" required>
+
+        <label>Doctor</label>
+        <select id="doctor" required>
+          <option value="">Select Doctor</option>
+          <option>Dr. Ahmad - Orthopedic Surgeon</option>
+          <option>Dr. Sara - Bone Specialist</option>
+          <option>Dr. Ali - Joint Specialist</option>
+        </select>
+
+        <label>Medical Problem</label>
+        <select id="problem" required>
+          <option value="">Select Problem</option>
+          <option>Bone Fracture</option>
+          <option>Back Pain</option>
+          <option>Knee Pain</option>
+          <option>Joint Pain</option>
+          <option>Neck Pain</option>
+          <option>Other</option>
+        </select>
+
+        <div class="form-row">
+          <div>
+            <label>Appointment Date</label>
+            <input type="date" id="date" required>
+          </div>
+          <div>
+            <label>Appointment Time</label>
+            <select id="time" required>
+              <option value="">Select Time</option>
+              <option>08:00 AM</option>
+              <option>09:00 AM</option>
+              <option>10:00 AM</option>
+              <option>11:00 AM</option>
+              <option>12:00 PM</option>
+              <option>02:00 PM</option>
+              <option>03:00 PM</option>
+              <option>04:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Additional Notes</label>
+        <textarea id="notes" placeholder="Write additional information..."></textarea>
+
+        <button type="submit" class="submit-btn">+ Book Appointment</button>
+      </form>
+    </section>
+<section class="panel appointments-panel">
+      <div class="panel-heading">
+        <div><h2>Appointments List</h2><p>Manage registered patients.</p></div>
+        <span class="heading-icon">▤</span>
+      </div>
+      <input type="search" id="search" placeholder="Search patient name or phone...">
+      <div id="appointmentList"></div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>© 2026 BoneCare Clinic | Offline Appointment System</p>
+    <small>Designed for Orthopedic Healthcare</small>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
